@@ -28,6 +28,7 @@ Este projeto faz essa parte. Recebe os arquivos .xlsx e devolve um Excel com tr�
 | Data impossível (31/02) ou vazia | Descarta com o motivo |
 | Quantidade vazia, zero ou negativa | Descarta. Devolução não entra no fechamento |
 | Total diferente de quantidade x preço | Descarta mostrando os dois valores |
+| Venda com desconto em reais na linha | Aceita se o total bater com quantidade x preço menos o desconto. Sem total pra conferir, descarta |
 | Linha de TOTAL no fim da planilha | Descarta, pra não somar duas vezes |
 | "HIDRAULICA" numa loja e "Hidráulica" na outra | Junta usando a forma que mais aparece |
 | Linha idêntica à de cima | Mantém e marca pra conferir, porque pode ser cópia colada duas vezes ou venda real |
@@ -82,7 +83,7 @@ consolida/relatorio.py    monta o Excel de saída (openpyxl)
 consolida/__main__.py     linha de comando
 app/main.py               API (FastAPI) usada pela página
 public/                   página
-tests/                    72 testes
+tests/                    75 testes
 ```
 
 ## Testes

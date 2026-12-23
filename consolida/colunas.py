@@ -1,14 +1,18 @@
 from consolida.conversao import chave
 
 SINONIMOS = {
-    "data": {"data", "data da venda", "data venda", "dt venda", "dia"},
-    "produto": {"produto", "descricao", "descricao do produto", "item", "mercadoria"},
+    "data": {"data", "data da venda", "data venda", "dt venda", "dia", "data emissao", "data de emissao", "dt emissao"},
+    "produto": {"produto", "descricao", "descricao do produto", "nome do produto", "item", "mercadoria"},
     "categoria": {"categoria", "grupo", "departamento", "secao"},
-    "quantidade": {"quantidade", "qtd", "qtde", "quant"},
-    "preco": {"preco", "preco unitario", "valor unit", "valor unitario", "vl unit", "vl unitario", "preco unit"},
-    "total": {"total", "valor total", "vl total", "total da venda"},
+    "quantidade": {"quantidade", "qtd", "qtde", "quant", "quantidade vendida", "qtd vendida", "qtde vendida"},
+    "preco": {
+        "preco", "preco unitario", "preco unit", "preco de venda", "preco venda", "valor unit", "valor unitario",
+        "vl unit", "vl unitario", "vlr unit", "vlr unitario", "vr unit", "vr unitario",
+    },
+    "desconto": {"desconto", "valor desconto", "valor do desconto", "vl desconto", "vlr desconto", "vr desconto"},
+    "total": {"total", "valor total", "vl total", "vlr total", "vr total", "total da venda"},
     "loja": {"loja", "filial", "unidade"},
-}
+}  # fmt: skip
 OBRIGATORIAS = {"data", "produto", "quantidade", "preco"}
 LINHAS_PROCURADAS = 20
 

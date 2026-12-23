@@ -85,10 +85,18 @@ def ler_linha(linha: tuple, mapa: dict[str, int]) -> tuple[dict | None, str | No
     if preco is None or preco < 0:
         return None, "preço vazio ou inválido"
 
-    calculado = round(quantidade * preco, 2)
+    desconto = 0.0 if vazio(campo("desconto")) else numero(campo("desconto"))
+    if desconto is None or not 0 <= desconto <= quantidade * preco:
+        return None, "desconto inválido"
+
+    calculado = round(quantidade * preco - desconto, 2)
     informado = numero(campo("total"))
+    # sem total nao da pra saber se o desconto e em reais, em % ou por unidade
+    if desconto and informado is None:
+        return None, "tem desconto mas não tem total pra conferir"
     if informado is not None and abs(informado - calculado) > TOLERANCIA_TOTAL:
-        return None, f"total informado ({_formatar(informado)}) diferente de quantidade x preço ({_formatar(calculado)})"
+        conta = "quantidade x preço menos desconto" if desconto else "quantidade x preço"
+        return None, f"total informado ({_formatar(informado)}) diferente de {conta} ({_formatar(calculado)})"
 
     return {
         "loja": texto(campo("loja")),

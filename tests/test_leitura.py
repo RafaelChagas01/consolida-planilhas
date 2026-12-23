@@ -96,3 +96,38 @@ def test_procura_o_cabecalho_nas_outras_abas():
 def test_planilha_sem_cabecalho(xlsx):
     with pytest.raises(ArquivoInvalido, match="cabeçalho"):
         ler_planilha("a.xlsx", xlsx([["nome", "telefone"], ["Ana", "1199999"]]))
+
+
+@pytest.mark.parametrize(
+    "cabecalho",
+    [
+        ["Dt. Venda", "Descrição do Produto", "Qtde.", "Vlr. Unit.", "Vlr. Total"],
+        ["Dt. Emissão", "Nome do Produto", "Qtd. Vendida", "Preço de Venda", "Vr. Total"],
+    ],
+)
+def test_nomes_de_coluna_de_sistema_de_loja(xlsx, cabecalho):
+    lido = ler_planilha("a.xlsx", xlsx([cabecalho, ["05/01/2026", "Parafuso", "10", "1,50", "15,00"]]))
+    assert [v["total"] for v in lido.vendas] == [15.0]
+
+
+def test_desconto_so_entra_quando_o_total_confere(xlsx):
+    conteudo = xlsx(
+        [
+            ["Data", "Produto", "Qtd", "Preço", "Desconto", "Total"],
+            ["05/01/2026", "Tinta", 2, 100, 20, 180],
+            ["05/01/2026", "Rolo", 1, 30, None, 30],
+            ["05/01/2026", "Trena", 1, 50, 5, 50],
+            ["05/01/2026", "Lixa", 10, 1.5, 3, None],
+            ["05/01/2026", "Broca", 1, 20, "dois", 18],
+            ["05/01/2026", "Fita", 1, 10, 12, -2],
+        ]
+    )
+    lido = ler_planilha("a.xlsx", conteudo)
+
+    assert [(v["produto"], v["total"]) for v in lido.vendas] == [("Tinta", 180.0), ("Rolo", 30.0)]
+    assert [d["motivo"] for d in lido.descartadas] == [
+        "total informado (50,00) diferente de quantidade x preço menos desconto (45,00)",
+        "tem desconto mas não tem total pra conferir",
+        "desconto inválido",
+        "desconto inválido",
+    ]
